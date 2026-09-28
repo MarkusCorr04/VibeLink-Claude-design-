@@ -1,0 +1,32 @@
+/* VibeLink SF Symbol sizing. Rules: .claude/skills/ios-iconography/SKILL.md
+   Sizes are glyph heights in CSS px (1px = 1pt on iPhone). Width follows each
+   symbol's own aspect ratio. Tap targets are set by the surrounding control
+   (44x44 minimum), not by the icon. */
+sf-symbol {
+  --sf-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--sf-size);
+  min-width: var(--sf-size);  /* keeps an empty (missing) slot from collapsing the layout */
+  line-height: 0;
+  color: inherit;
+  vertical-align: middle;
+  flex: none;
+}
+sf-symbol svg { height: 100%; width: auto; display: block; overflow: visible; }
+
+sf-symbol[context="tab"]          { --sf-size: 25px; }  /* tab bar */
+sf-symbol[context="nav"]          { --sf-size: 22px; }  /* navigation bar buttons: back, share, more */
+sf-symbol[context="button"]       { --sf-size: 17px; }  /* inside labelled buttons */
+sf-symbol[context="inline"]       { --sf-size: 15px; }  /* inline actions next to body text */
+sf-symbol[context="settings-row"] { --sf-size: 17px; }  /* leading glyph in a settings/list row */
+sf-symbol[context="notification"] { --sf-size: 20px; }  /* notification rows and banners */
+sf-symbol[context="profile"]      { --sf-size: 20px; }  /* profile header actions */
+sf-symbol[context="caption"]      { --sf-size: 12px; }  /* metadata next to caption text */
+
+.sf-symbol-debug {
+  font: 600 10px/1 ui-monospace, monospace;
+  color: #d70015;
+  white-space: nowrap;
+}

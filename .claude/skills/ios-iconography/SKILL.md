@@ -53,7 +53,49 @@ This product is designed to visually match a native iPhone/iOS interface.
 
 ## Applying These Rules
 
-- **Scope:** don't change VibeLink branding, colors, copy, layouts, or functionality unless it's needed to implement the icon system correctly.
-- **Approved web assets:** store them at `assets/icons/sf-symbols/<sf-symbol-name>.svg`, named by the exact SF Symbol name (for example `house.fill.svg`, `chevron.left.svg`). Only files in that folder count as approved for rendering priority 2.
-- **Flagging:** when an icon has no mapped SF Symbol, or its approved asset is missing, leave a visible placeholder labelled with the intended SF Symbol name (for example `[SF: bell.fill]`) and list it in your reply. Never quietly substitute another icon set.
-- **Audits:** when auditing a screen, report each non-compliant icon with its location, what it is now, and the SF Symbol that replaces it. Also report whether it's outline or filled, and why.
+- **Scope:** don't change VibeLink branding, colors, typography, copy, layouts, or functionality unless it's needed to implement the icon system correctly (for example, icon alignment).
+- **Approved web assets:** `assets/icons/sf-symbols/<sf-symbol-name>.svg`, named by the exact SF Symbol name (`house.fill.svg`, `chevron.left.svg`). Only files in that folder are approved for rendering priority 2.
+
+## Icon Component (always use it)
+
+Never insert SVG files or markup by hand. Reference every icon by its SF Symbol name through the `<sf-symbol>` component:
+
+```html
+<link rel="stylesheet" href="assets/icons/sf-symbol.css">
+<script type="module" src="assets/icons/sf-symbol.js"></script>
+
+<sf-symbol name="house" context="tab" selectable selected label="Home"></sf-symbol>
+<sf-symbol name="chevron.left" context="nav" label="Back"></sf-symbol>
+<sf-symbol name="bell" context="notification"></sf-symbol>
+```
+
+- `name`: the base SF Symbol name. Don't write `.fill` for stateful icons; let state choose the variant.
+- `selected`: switches to the `.fill` variant when Apple ships one (house, person, person.2, message, bell, camera, photo, gearshape, location, phone, checkmark.circle, square.and.arrow.up). Symbols without a fill variant (calendar, magnifyingglass, plus, xmark, chevrons, ellipsis, qrcode) stay as they are. Unselected icons always use the outline variant.
+- `selectable`: add it to every tab or toggle icon so the asset checker also requires its `.fill` file.
+- `label`: accessible name for icon-only controls. Leave it off for decorative icons.
+- `context`: sets the glyph height. Width always follows the symbol's own aspect ratio and is never forced square.
+
+| context | size (pt) | use |
+|---|---|---|
+| `tab` | 25 | tab bar items |
+| `nav` | 22 | navigation bar buttons: back, share, more, close |
+| `button` | 17 (default) | icons inside labelled buttons |
+| `inline` | 15 | inline actions next to body text |
+| `settings-row` | 17 | leading glyph in settings or list rows |
+| `notification` | 20 | notification rows and banners |
+| `profile` | 20 | profile header actions |
+| `caption` | 12 | metadata beside caption text |
+
+Icons are monochrome and use the surrounding text color (`color:`), so brand colors come from the existing CSS. Tap targets come from the control around the icon: at least 44×44pt, per the HIG.
+
+## Missing Assets
+
+If an SF Symbol asset is unavailable:
+1. Leave that icon location unrendered in the finished visual. The component keeps the slot's space empty.
+2. Report the missing asset to the user separately, in your reply, not in the design.
+3. Give the exact filename to add, e.g. `assets/icons/sf-symbols/xmark.svg`.
+4. Never replace it with an Android, Material, generic web icon, emoji, or self-drawn approximation.
+
+Visible `[SF: name]` placeholders are allowed only in developer/debug views (`<html data-sf-debug>` or the element's `debug` attribute). Never use them in presentation-ready VibeLink designs, mockups, or App Store screenshots.
+
+Before finishing any UI work, run `node scripts/check-sf-symbols.mjs`. It lists the available symbols and every referenced symbol file that is missing. Include that missing list in your reply.
