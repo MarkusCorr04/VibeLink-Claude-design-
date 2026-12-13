@@ -1,6 +1,6 @@
 ---
 name: design-taste-frontend
-description: Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check.
+description: Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check. Includes premium/agency, minimal/editorial, and high-motion AIDA presets plus a redesign audit checklist (Appendix D).
 ---
 
 # tasteskill: Anti-Slop Frontend Skill
@@ -1204,3 +1204,133 @@ But that is **web glassmorphism / frosted-glass approximation**, not official Ap
 ---
 
 **End of appendices.** Install commands above are reality anchors. The Apple Liquid Glass skeleton is a labeled approximation, not an Apple-issued package. For canonical docs per design system, consult the system's official docs (links in Section 2 plus Appendix B).
+
+---
+
+## Appendix D - Folded-In Presets & Redesign Audit Checklist (Local Addition)
+
+> **Attribution / provenance:** This appendix folds in material from five formerly standalone skills in this repo — `high-end-visual-design`, `minimalist-ui`, `gpt-taste`, `redesign-existing-projects`, and `design-taste-frontend-v1` (all originally from `Leonxlnx/taste-skill`) — which were retired as separate skills to eliminate overlapping triggers and conflicting rules. The content below is condensed from those files; where a source rule conflicted with this skill's core system (dials, brief inference, pre-flight), the core system wins and the conflict is noted. Presets are **chosen, not stacked**: pick at most one preset per project, based on the Section 0 design read, and record the choice. A preset sets dial ranges and flavor rules; it never overrides Sections 6 (performance/accessibility), 9 (AI tells), or 14 (pre-flight).
+
+### D.1 Premium / Agency Preset (from `high-end-visual-design`)
+
+For briefs reading as premium consumer, agency, or luxury. Suggested dials: VARIANCE 7-9, MOTION 6-8, DENSITY 3.
+
+**Vibe archetypes (pick one):**
+- *Ethereal Glass* (SaaS/AI/tech): deepest OLED black (`#050505`), radial mesh gradients with subtle glowing orbs, vantablack cards with heavy `backdrop-blur-2xl` and white/10 hairlines, wide geometric grotesk type.
+- *Editorial Luxury* (lifestyle/real estate/agency): warm creams (`#FDFBF7`), muted sage or deep espresso, high-contrast variable serif display type, subtle film-grain overlay (`opacity-[0.03]`) for a paper feel.
+- *Soft Structuralism* (consumer/health/portfolio): silver-grey or white backgrounds, massive bold grotesk type, airy floating components, unbelievably soft diffused ambient shadows.
+
+**Layout archetypes (pick one):** asymmetrical bento (varying `col-span`/`row-span`, e.g. `col-span-8 row-span-2` beside stacked `col-span-4`); z-axis cascade (slightly overlapping cards, subtle `-2deg`/`3deg` rotation); editorial split (massive type left half, scrollable image pills or staggered cards right). **Mobile collapse is mandatory:** below `768px`, single column, `w-full`, `px-4`, `py-8`, rotations and negative-margin overlaps removed (touch-target conflicts), `min-h-[100dvh]` never `h-screen`.
+
+**Signature components:**
+- *Double-bezel cards:* never place a premium card flat on the background. Outer shell (`bg-black/5` or `bg-white/5`, hairline ring, `p-1.5`/`p-2`, `rounded-[2rem]`) around an inner core with its own background, inner top highlight (`shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]`), and concentric smaller radius (`rounded-[calc(2rem-0.375rem)]`). Machined-hardware depth.
+- *Button-in-button CTA:* fully rounded pill (`rounded-full`, `px-6 py-3`); a trailing arrow never sits naked — it nests in its own circular wrapper (`w-8 h-8 rounded-full bg-black/5 dark:bg-white/10`) flush with the button's right inner padding. On hover the inner circle translates diagonally (`group-hover:translate-x-1 group-hover:-translate-y-[1px]`) and scales slightly; the button itself presses (`active:scale-[0.98]`).
+- *Fluid island nav:* floating glass pill detached from the top (`mt-6 mx-auto w-max rounded-full`), hamburger lines morphing to an X, menu opening as a full-screen heavy-glass overlay (`backdrop-blur-3xl`) with staggered mask-reveal links.
+- *Eyebrow tags:* microscopic pill badges before H1/H2 (`rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em]`). Note: this conflicts with the anti-default list in `design-tokens` for VibeLink surfaces — use only on non-VibeLink premium briefs, or when the brief explicitly asks.
+- *Macro-whitespace:* section padding `py-24` to `py-40`. Double standard padding; let it breathe.
+
+**Motion:** spring-feel custom cubic-beziers only (e.g. `duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]`), never `linear`/`ease-in-out`. Scroll entries are heavy fade-ups (`translate-y-16 blur-md opacity-0` → resolved over 800ms+) via IntersectionObserver or `whileInView`, never scroll listeners.
+
+**Bans specific to this preset:** Inter/Roboto/Arial/Open Sans/Helvetica; thick-stroked Lucide/FontAwesome/Material icons (ultra-light lines only, e.g. Phosphor Light, Remix Line); generic 1px gray borders; harsh dark drop shadows; edge-to-edge sticky navbars; symmetrical 3-column Bootstrap grids without massive gaps.
+
+**Performance guardrails:** animate `transform`/`opacity` only; `backdrop-blur` only on fixed/sticky elements, never scrolling containers; grain/noise only on fixed `pointer-events-none` overlays; z-index reserved for systemic layers (nav, modal, overlay, tooltip), never arbitrary `z-[9999]`.
+
+### D.2 Minimal / Editorial Preset (from `minimalist-ui`)
+
+For briefs reading as calm, editorial, document-style, or trust-first B2B. Closest in spirit to restrained marketing pages. Suggested dials: VARIANCE 4-6, MOTION 2-4, DENSITY 3-4. This preset deliberately contradicts D.1 (flat vs. layered) — that is why presets are chosen, never stacked.
+
+**Palette (warm monochrome + spot pastels):** canvas pure white `#FFFFFF` or warm bone `#F7F6F3`/`#FBFBFA`; card surface `#FFFFFF`/`#F9F9F8`; borders ultra-light `#EAEAEA` or `rgba(0,0,0,0.06)`; body text off-black `#111111`/`#2F3437` (never `#000000`) at `line-height: 1.6`; secondary text muted gray `#787774`. Accents exclusively desaturated pastels for tags/inline code/icon backgrounds: pale red `#FDEBEC` (text `#9F2F2D`), pale blue `#E1F3FE` (text `#1F6C9F`), pale green `#EDF3EC` (text `#346538`), pale yellow `#FBF3DB` (text `#956400`). Color is scarce: semantic meaning or subtle accent only.
+
+**Typography:** geometric/system sans with character for body/UI (SF Pro Display, Geist Sans, Helvetica Neue, Switzer); editorial serif for hero headings and quotes (Lyon Text, Newsreader, Playfair Display, Instrument Serif) with tight tracking (`-0.02em` to `-0.04em`) and `line-height: 1.1`; mono for code/keystrokes/meta (Geist Mono, SF Mono, JetBrains Mono).
+
+**Components:**
+- *Flat bento:* asymmetrical grid, cards exactly `border: 1px solid #EAEAEA`, radius `8px` or `12px` maximum, internal padding `24px`-`40px`. No heavy shadows (ultra-diffuse, opacity < 0.05, or none).
+- *Primary CTA:* solid `#111111` background, white text, radius `4px`-`6px`, no shadow; hover shifts to `#333333` or `scale(0.98)`.
+- *Tags/badges:* pill-shaped, `text-xs`, uppercase, `letter-spacing: 0.05em`, muted pastel backgrounds.
+- *Accordions:* no container boxes; items separated only by `border-bottom: 1px solid #EAEAEA`, clean `+`/`-` toggle.
+- *Keystroke micro-UIs:* `<kbd>` with `1px solid #EAEAEA` border, `4px` radius, `#F7F6F3` background, mono font.
+- *Faux-OS window chrome* for software mockups: white top bar, three small light-gray circles.
+
+**Iconography/imagery:** Phosphor (Bold/Fill) or Radix icons, standardized stroke width; monochromatic rough line illustrations with one muted-pastel shape; desaturated warm-tone photography with subtle grain overlay; sections get depth from very-low-opacity background imagery or soft radial light spots (`opacity: 0.03`), never empty flat backgrounds.
+
+**Motion (invisible, not spectacle):** scroll entries `translateY(12px)` + opacity resolving over `600ms` with `cubic-bezier(0.16, 1, 0.3, 1)` via IntersectionObserver; hover shadow shift `0 2px 8px rgba(0,0,0,0.04)` over `200ms`; staggered reveals `calc(var(--index) * 80ms)`; optional single slow ambient gradient blob (20s+, opacity 0.02-0.04) on a fixed `pointer-events-none` layer only. Transform/opacity only.
+
+**Bans specific to this preset:** Inter/Roboto/Open Sans; thin-line generic icon sets (Lucide, Feather, standard Heroicons); Tailwind default heavy shadows; primary-colored large section backgrounds; gradients, neon, 3D glassmorphism beyond subtle navbar blur; `rounded-full` on large containers/cards/primary buttons; emojis; placeholder names; AI copy clichés ("Elevate", "Seamless", "Unleash", "Next-Gen", "Game-changer", "Delve").
+
+**Execution order:** macro-whitespace first (`py-24`/`py-32`), content width `max-w-4xl`/`max-w-5xl`, typographic hierarchy and palette variables applied immediately, every border on the `1px solid #EAEAEA` rule, scroll-entry motion on all major blocks, depth via imagery/texture in every section.
+
+### D.3 High-Motion AIDA Preset (from `gpt-taste`)
+
+For briefs reading as Awwwards-tier, motion-rich, campaign-style. Suggested dials: VARIANCE 8-10, MOTION 8-10, DENSITY 3-5.
+
+> **Deliberate removal:** the source skill mandated simulated Python randomization to choose layouts ("forbidden from defaulting to the same UI twice"). That mechanism is **not** carried over. Randomization is the opposite of a brand system, where repeatability is the point. Choose hero architecture, components, and motion paradigms deliberately from the Section 0 design read, and record the choices in the design plan so they can be repeated or revised on purpose.
+
+**AIDA structure & spacing:** premium nav first (floating glass pill or minimal split nav), then Attention (cinematic clean wide hero) → Interest (high-density bento/interactive typographic components) → Desire (GSAP scroll/media: pinned sections, horizontal scroll, text reveals) → Action (massive high-contrast CTA + clean footer). Huge vertical padding between sections (`py-32 md:py-48`); sections are distinct cinematic chapters.
+
+**Hero 2-line iron rule:** H1 never exceeds 2-3 lines. Use ultra-wide containers (`max-w-5xl`, `max-w-6xl`, `w-full`) and size down (`clamp(3rem, 5vw, 5.5rem)`) rather than letting text wrap into a narrow 6-line wall. Hero options: cinematic center (centered text, exactly two high-contrast CTAs, full-bleed background image with dark radial wash), artistic asymmetry (offset text, floating image overlapping bottom-right), editorial split (text left, image right, massive negative space). Button contrast perfect or it fails. Banned in hero: floating stamp/badge icons on text, pill-tags under the hero, raw data/stats.
+
+**Gapless bento:** `grid-flow-dense` (`grid-auto-flow: dense`) on every bento grid; mathematically verify `col-span`/`row-span` interlock with zero empty cells before shipping. Card restraint: 3-5 intentional cards beat 8 messy ones; mix large imagery, dense typography, CSS effects.
+
+**GSAP motion patterns** (real GSAP: `@gsap/react`, `ScrollTrigger`):
+- Hover physics: clickable cards/images react (`group-hover:scale-105 duration-700 ease-out` inside `overflow-hidden`).
+- Scroll pinning: pin section title left while gallery scrolls right.
+- Image scale & fade: images enter at `scale: 0.8`, grow to `1.0` in view, darken/fade to `opacity: 0.2` leaving.
+- Scrubbing text reveals: word opacity 0.1 → 1.0 sequentially with scroll.
+- Card stacking: cards overlap and stack from the bottom on scroll.
+- Guardrails from Section 6 still apply: reduced-motion support, transform/opacity only, cleanup in effects. Wrap the page in `<main className="overflow-x-hidden w-full max-w-full">` to prevent animation-induced horizontal scroll.
+
+**Component arsenal (choose deliberately):** inline typography images (small pill-shaped images embedded inside massive headings); horizontal accordions (vertical slices expanding on hover); infinite marquee (partner logos or large typography); feedback/testimonial carousel (overlapping portraits, minimalist quotes, subtle arrows).
+
+**Bans specific to this preset:** meta-labels ("SECTION 01", "QUESTION 05", "ABOUT US") — cheap, banned forever; Inter (use Satoshi, Cabinet Grotesk, Outfit, or Geist); flat boring background colors (use deep radial blurs, grainy mesh gradients, shifting dark overlays); boring stock imagery untreated (apply `grayscale`, `mix-blend-luminosity`, `contrast-125` style filters when using placeholder photography).
+
+**Pre-flight additions for this preset:** AIDA sequence confirmed; hero container width stated and 2-3 line guarantee verified; bento density mathematically verified with `grid-flow-dense`; meta-label sweep clean; button contrast perfect.
+
+### D.4 Redesign Audit Checklist & Fix Priority (from `redesign-existing-projects`)
+
+Section 11 (Redesign Protocol) governs *how* to approach a redesign; this checklist is the diagnostic instrument. Sequence: **Scan** (framework, styling method, current patterns) → **Diagnose** (run the audit, list every generic pattern and missing state) → **Fix** (targeted upgrades in the existing stack; never rewrite from scratch; never break functionality).
+
+**Typography:** browser-default/Inter-everywhere fonts; headlines lacking presence (size up, tracking tight, line-height down); body text too wide (~65ch limit, line-height up); only 400/700 weights (add 500/600); proportional numbers in data (tabular figures); missing letter-spacing adjustments (negative on display, positive on small caps); all-caps subheaders everywhere; orphaned words (`text-wrap: balance`/`pretty`).
+
+**Color & surfaces:** pure `#000000` backgrounds (off-black/tinted dark instead); oversaturated accents (keep saturation < 80%); more than one accent color; mixed warm/cool grays; purple/blue "AI gradient" fingerprint; generic black `box-shadow` (tint shadows to background hue); flat zero-texture surfaces (subtle noise/grain); perfectly even linear gradients; inconsistent light direction across shadows; random dark section in a light page (commit or keep tone consistent); empty flat sections with no depth (background imagery/pattern/ambient gradient).
+
+**Layout:** everything centered/symmetrical; three equal card columns as feature row (the most generic AI layout — zig-zag, asymmetric grid, horizontal scroll, or masonry instead); `height: 100vh` (use `min-height: 100dvh`); flexbox percentage math (CSS Grid instead); no max-width container (1200-1440px, auto margins); forced equal-height cards; uniform border-radius everywhere (tighter inside, softer on containers); no overlap/depth; identical top/bottom padding (adjust optically, bottom usually larger); missing whitespace (double spacing); card CTAs not bottom-aligned; feature lists starting at different Y positions; misaligned shared baselines; mathematical centering that looks optically wrong (1-2px corrections).
+
+**Interactivity & states:** no hover states; no active/pressed feedback (`scale(0.98)`); instant zero-duration transitions (200-300ms); missing focus rings (accessibility requirement); generic spinners instead of layout-shaped skeletons; no empty states; no inline error states (never `window.alert()`); dead `#` links; no current-page indication in nav; scroll jumping (`scroll-behavior: smooth`); animating `top`/`left`/`width`/`height` instead of transform/opacity.
+
+**Content:** generic names ("John Doe"); fake round numbers (`99.99%`) instead of organic data; placeholder company names ("Acme Corp"); AI copy clichés ("Elevate", "Seamless", "Unleash", "Next-Gen", "Game-changer", "Delve", "Tapestry"); exclamation marks in success messages; "Oops!" errors; passive voice; identical blog dates; same avatar for multiple users; Lorem Ipsum; Title Case On Every Header (sentence case instead).
+
+**Component patterns:** generic card look (border + shadow + white) where spacing would do; always one filled + one ghost button; pill "New"/"Beta" badges; accordion FAQ by default; 3-card testimonial carousel with dots; 3-tower pricing with height-only emphasis; modals for everything; avatar circles exclusively; sun/moon toggle cliché; 4-column footer link farm.
+
+**Iconography:** Lucide/Feather exclusively (the default AI choice — Phosphor/Heroicons/custom for differentiation); cliché metaphors (rocketship = launch, shield = security); inconsistent stroke widths; missing favicon; stock "diverse team" photos.
+
+**Code quality:** div soup (semantic HTML); inline styles mixed with classes; hardcoded pixel widths; missing alt text; arbitrary z-index (`9999`); commented-out dead code; import hallucinations (verify against `package.json`); missing title/description/og meta.
+
+**Strategic omissions AI typically forgets:** legal links (privacy/terms); back navigation (no dead ends); custom 404; form validation; skip-to-content link; cookie consent where required.
+
+**Upgrade techniques to pull from:** variable-font animation; outlined-to-fill text transitions; text mask reveals; broken grid/asymmetry; whitespace maximization; parallax card stacks; split-screen scroll; smooth scroll with inertia; staggered entry; spring physics; scroll-driven reveals; true glassmorphism (inner border + inner shadow for edge refraction); spotlight borders; grain overlays; colored tinted shadows.
+
+**Fix priority (maximum impact, minimum risk):**
+1. Font swap — biggest instant improvement, lowest risk
+2. Color palette cleanup — remove clashing/oversaturated colors
+3. Hover and active states — makes it feel alive
+4. Layout and spacing — grid, max-width, consistent padding
+5. Replace generic components — swap cliché patterns for modern alternatives
+6. Loading, empty, and error states — makes it feel finished
+7. Typography scale and spacing polish — the premium final touch
+
+**Rules:** work with the existing stack (no framework/styling migration); test after every change; check the dependency file before importing anything; check Tailwind version (v3 vs v4) before touching config; vanilla CSS if no framework; small reviewable changes over big rewrites.
+
+### D.5 Creative Arsenal Patterns Worth Keeping (from `design-taste-frontend-v1`)
+
+V1 is retired (it existed for backward compatibility; v2 supersedes it). These v1-only pattern names remain useful vocabulary alongside Section 10. Pull from them when the brief calls for striking, memorable work — deliberately, per the design read, not by default.
+
+- **Hero:** asymmetric hero (text left/right, relevant background image fading into the background color) over centered-text-over-dark-image.
+- **Navigation:** Mac OS dock magnification; magnetic buttons; gooey menu; dynamic island pill; contextual radial menu; floating speed dial; mega menu reveal.
+- **Layout:** bento grid; masonry; chroma grid (animating gradient borders/tiles); split-screen scroll; curtain reveal.
+- **Cards:** parallax tilt card; spotlight border card; glassmorphism panel with inner refraction; holographic foil card; swipe stack; morphing modal (button expands into dialog).
+- **Scroll:** sticky scroll stack; horizontal scroll pan; locomotive scroll sequence (framerate tied to scrollbar); zoom parallax; scroll progress path (SVG self-drawing); liquid swipe transition.
+- **Galleries:** dome gallery; coverflow carousel; drag-to-pan grid; accordion image slider; hover image trail; glitch effect image.
+- **Typography:** kinetic marquee; text mask reveal; text scramble; circular text path; gradient stroke animation; kinetic typography grid.
+- **Micro-interactions:** particle explosion button; liquid pull-to-refresh; skeleton shimmer; directional hover-aware button; ripple click; animated SVG line drawing; mesh gradient background; lens blur depth.
+- **Motion-engine bento:** cards with perpetual micro-interactions (spring physics `stiffness: 100, damping: 20`; `layout`/`layoutId` transitions; infinite active-state loops — auto-sorting list, typewriter command input, breathing live status, seamless data-stream carousel, focus-mode toolbar). Performance rule is absolute: perpetual motion memoized and isolated in microscopic client components, never re-rendering parents.
+- **Library separation rule:** never mix GSAP/ThreeJS with Framer Motion in the same component tree. Framer Motion for UI/bento interactions; GSAP/ThreeJS exclusively for isolated full-page scrolltelling or canvas backgrounds, wrapped in strict effect cleanup.

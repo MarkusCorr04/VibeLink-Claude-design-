@@ -1226,3 +1226,113 @@ The result should be:
 - and strong as implemented frontend
 
 The final outcome should look like a top-tier website concept translated faithfully into real code, not a tiny unreadable design board and not a generic coded reinterpretation.
+
+---
+
+## 39. PHASE-1 IMAGE GENERATION RULES (Folded In)
+
+> **Attribution / provenance:** This section folds in the phase-1 (image generation) rules from the formerly standalone `imagegen-frontend-web` skill (originally from `Leonxlnx/taste-skill`), retired because this skill already contains the web image-generation phase as step one of its workflow. It governs how section images are generated before analysis (Sections 8-9) and implementation. Where it overlaps Sections 2-4 and 18, this section is the more specific rule and wins for generation decisions.
+
+### 39.1 One Image Per Section (Hard Rule)
+
+**Generate one separate horizontal image per section. Always. No exceptions.**
+
+- 1 section requested → 1 image; 4 → 4; 8 → 8; 12 → 12
+- "Landing page" with no count → default 6 sections → 6 images
+- "Full website template" → default 8 sections → 8 images
+
+Each image is one section, generated as its own image call. Never combine multiple sections into one frame; never return a single tall image containing the whole page. If only one image can render at a time, output them sequentially in the same response until every section has its own image, announcing each ("Section 1 of 8: Hero", "Section 2 of 8: Trust bar", ...). This rule overrides any model default that collapses output into a single image. It is the generation-side enforcement of Section 3 (Generate Enough Images) and Section 4 (Section-Specific Images): compressed boards produce unreadable text and unimplementable references.
+
+### 39.2 Hero Composition Bias
+
+The default **left-text / right-image hero is the most overused AI pattern**. Allowed, but never the first instinct. Before reaching for it, consider and pick whichever fits the brand best:
+
+- Centered over background image
+- Bottom-left over image
+- Bottom-right over image
+- Top-left lead
+- Stacked center
+- Image-as-canvas
+- Off-grid editorial
+- Mini minimalist
+- Right-text / left-image (inverted classic)
+
+Use left-text / right-image only when it is genuinely the strongest choice — not by default. This bias applies at generation time so the analysis phase is never asked to rescue a cliché composition.
+
+### 39.3 Composition Anchor (Per Section)
+
+Each section picks one anchor; **across the site at least 3 different anchors must appear**, and the hero must not open on the AI default:
+
+- Centered statement
+- Top-left lead, support bottom-right
+- Bottom-left text over background image
+- Bottom-right CTA cluster
+- Left-third caption + right-two-thirds visual (classic — sparingly, never twice in a row)
+- Right-third caption + left-two-thirds visual (inverted classic)
+- Centered low (text in lower 40% over hero image)
+- Off-grid editorial offset (asymmetric pull)
+- Stacked center (label / headline / sub / CTA centered, ultra minimalist)
+- Image-as-canvas with text overlaid in a clean safe area
+
+### 39.4 Background Mode (Per Section)
+
+Pick one per section; vary across the page so it is never all the same mode. Backgrounds are a primary tool, not a risk — be confident with them:
+
+- Solid surface with inline asset
+- Subtle texture / paper / grid as background
+- Full-bleed image background with tonal overlay (text remains highly readable)
+- Editorial side-image (50/50, 60/40, 40/60 — invertible)
+- Image as the entire visual + text overlaid in a clean safe area
+- Flat color block + small product/detail crop as accent
+- Cinematic tonal gradient (palette-matched, low chroma, professional)
+- Atmospheric photo with strong color grade (single-tone graded for brand mood)
+- Duotone treated image (two-color photo treatment, palette-locked)
+- Soft radial vignette + product crop (luxury/editorial feel)
+- Micro-noise gradient over solid (premium tactile depth, not flashy)
+- Color-blocked diptych (two flat fields meeting, modernist)
+
+One consistent palette across all section images regardless of mode — variety comes from composition and treatment, never from palette drift (see Section 34, Multi-Image Consistency).
+
+### 39.5 CTA Variation
+
+Pick the CTA style that fits each section, not a default pill every time:
+
+- Classic primary pill
+- Outline / ghost
+- Underlined inline link with arrow
+- Banner-style full-width CTA
+- Oversized headline + tiny CTA hint
+- CTA as caption under a strong visual
+
+Across the site, **vary CTA style at least once**. Variation never costs clarity: the page's primary action stays unmistakable in every section where it appears, and CTA copy is specific (what happens on click), never generic.
+
+### 39.6 Hero Scale (Per Page)
+
+Pick one, matched to brand mood:
+
+- **Giant Statement Hero** — massive type, large image, dominant first viewport
+- **Mid Editorial Hero** — balanced type/image, cinematic but not screen-filling
+- **Mini Minimalist Hero** — tiny logo + short statement + thin CTA, almost no image, lots of negative space
+
+Mini does not mean weak — it means confident restraint. Hero scale is a page-level decision made before generation, recorded with the Section 12 variation choices, not improvised per image.
+
+### 39.7 Narrative Spine & Second-Read Moment
+
+**Narrative/concept spine:** pick one and thread it through visuals and short copy across the page — artifact/collectible (proof, specimen framing); journey/pilgrimage (directional flow, waypoint sections); tool/precision instrument (machined detail, calibrated UI); living system/garden (organic growth metaphor); stage/spotlight (theatrical contrast); archive/dossier (indexed rows, captions, understated authority).
+
+**Second-read moment:** exactly one unobvious but legible motif, placed deliberately once across the page — asymmetric bleed that respects hierarchy; one oversized punctuation or numeral serving structure; a single unexpected material switch; a narrow vertical side-rail editorial note; a macro crop carrying brand color naturally. Avoid gimmick-for-gimmick: the moment must aid scan order or brand recall.
+
+These are visual-direction cues the generated design should imply, not coding instructions.
+
+### 39.8 Composition Variety Check (Pre-Generation)
+
+Before generating the set, verify on paper:
+
+- [ ] Image count equals section count; no section compressed into another's frame
+- [ ] Hero does not default to left-text/right-image without a stated reason
+- [ ] At least 3 composition anchors across the site; classic anchor never twice in a row
+- [ ] Background modes vary; palette identical across all images
+- [ ] CTA style varies at least once; primary action unmistakable throughout
+- [ ] Hero scale chosen deliberately and matched to brand mood
+- [ ] One narrative spine; exactly one second-read moment
+- [ ] Cross-section contrast planned (adjacent sections differ in anchor, mode, or scale — never cloned rhythm)
