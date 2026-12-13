@@ -23,9 +23,10 @@ Agents reference **semantic roles**, never raw values. A brand change then propa
 
 | Token | Value | Notes |
 |---|---|---|
-| `blue/royal` | **TO CONFIRM — exact hex not yet recorded** | The brand blue. Until confirmed, sample it from try-vibelink.com; never substitute a generic Tailwind blue and call it brand. |
+| `blue/royal` | **TO CONFIRM** — sampled from logo: median `#007AFF`, gradient roughly `#0063FE` → `#0090FF` | The brand blue (bright wing of the mark). Sampled values are reference, not yet confirmed brand values; never substitute a generic Tailwind blue and call it brand. |
+| `blue/navy` | **TO CONFIRM** — sampled from logo: median `#040F44`, gradient roughly `#01092E` → `#021257` | The dark wing of the mark. Candidate for dark surfaces and ink-dark; confirm before using as a surface color. |
 | `white` | White (confirm pure `#FFFFFF` vs off-white) | The second brand color. The system is two-color by design. |
-| `ink` | **TO CONFIRM** | Body text color on white. Never pure black by default; confirm the actual value from the site. |
+| `ink` | **TO CONFIRM** (wordmark is black; `blue/navy` is the candidate ink-dark) | Body text color on white. Never pure black by default; confirm the actual value from the site. |
 | `font/display` | Archivo Expanded, Black (900) | Graphic and display text. Expanded width axis, not regular Archivo. |
 | `font/body` | **TO CONFIRM** | Body/UI typeface. Max 2 fonts in the whole system. |
 
@@ -86,6 +87,17 @@ When the token system needs to be shown (guidelines, decks, stakeholder review),
 9. **System detail** — UI chips, buttons, tab bar, component strip
 
 Board rules: text is large and sparse (brand name, one tagline, 2–5 labels, short UI chips — no paragraphs, no fake body copy). Accents repeat across panels; one accent carries the system. Mockups are identity applications, not feature demos — minimal and believable, no full fake dashboards. On marketing graphics specifically: text directly on the image, no background band, no logo mark.
+
+## Brand assets (logo reference)
+
+Logo files live in this skill's `assets/` folder and are the coloring reference for the whole system:
+
+- `assets/Final_Logo_For_VibeLink.png` — the wing mark alone (1080×1080, transparent background)
+- `assets/VibeLink_Refined_Trademark.png` — wing mark + "VibeLink" wordmark lockup (transparent background)
+
+Mark anatomy: two overlapping wing shapes forming a V. The bright wing is a royal-blue gradient (sampled median `#007AFF`, roughly `#0063FE` at the base to `#0090FF` at the tip); the dark wing is a deep navy gradient (sampled median `#040F44`, roughly `#01092E` to `#021257`); a small royal-blue shape anchors the base. The wordmark is black, heavy weight, tight tracking. Sampled values were measured from the logo files on Dec 12, 2026 and are reference values until exact brand hexes are confirmed above.
+
+Usage rules: never recolor, stretch, rotate, or add effects to the mark. Keep clear space around it of at least the height of the small base shape. On royal-blue fields use the white treatment of the system (white Archivo text, no logo mark) per the marketing-graphic rule; the full-color mark belongs on white or very light surfaces. When a surface needs the brand blue, match the bright wing, not a generic blue.
 
 ## Implementation notes
 
