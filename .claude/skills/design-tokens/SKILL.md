@@ -101,7 +101,7 @@ Usage rules: never recolor, stretch, rotate, or add effects to the mark. Keep cl
 
 ## Implementation notes
 
-- Tokens live in the repo as plain JSON/CSS variables so agents can read them; compile to platform formats (CSS variables, Swift, Kotlin, React Native) with a token compiler such as Style Dictionary rather than hand-copying values per platform. Someone owns the compiler config; it does not sync with Figma by itself.
+- Machine-readable tokens live beside this file: `tokens.json` and `tokens.css` in this skill's folder. Agents building UI should consume those files, not re-derive values from this prose. Compile to platform formats (Swift, Kotlin, React Native) with a token compiler such as Style Dictionary rather than hand-copying values per platform. Someone owns the compiler config; it does not sync with Figma by itself.
 - In Figma, mirror the layers as variable collections: a Primitives collection plus a semantic Colors collection whose values reference primitives, with light/dark modes. Applying the variable (not the hex) is what makes theme switching instant.
 - When a token value is confirmed (starting with the royal blue hex), update this file first, then propagate. This file is the record; the site and app are implementations of it.
 

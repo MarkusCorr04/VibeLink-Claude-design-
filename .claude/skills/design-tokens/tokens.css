@@ -1,0 +1,45 @@
+/* VibeLink design tokens.
+   Values marked TO CONFIRM are placeholders by decision (Dec 12, 2026).
+   Sampled values were measured from the logo files in assets/ and are
+   reference until exact brand values are confirmed in SKILL.md. */
+
+:root {
+  /* Primitives */
+  --vl-blue-royal: #007AFF;        /* TO CONFIRM - sampled median, logo bright wing */
+  --vl-blue-royal-from: #0063FE;   /* TO CONFIRM - sampled gradient start */
+  --vl-blue-royal-to: #0090FF;     /* TO CONFIRM - sampled gradient end */
+  --vl-blue-navy: #040F44;         /* TO CONFIRM - sampled median, logo navy wing */
+  --vl-blue-navy-from: #01092E;    /* TO CONFIRM - sampled gradient start */
+  --vl-blue-navy-to: #021257;      /* TO CONFIRM - sampled gradient end */
+  --vl-white: #FFFFFF;             /* TO CONFIRM - pure vs off-white */
+  /* --vl-ink: TO CONFIRM - body text on white; navy is the candidate ink-dark */
+
+  --vl-font-display: "Archivo Expanded", "Archivo", sans-serif;
+  --vl-font-display-weight: 900;
+  /* --vl-font-body: TO CONFIRM */
+
+  /* Spacing: 4px grid */
+  --vl-space-1: 4px;
+  --vl-space-2: 8px;
+  --vl-space-3: 12px;
+  --vl-space-4: 16px;
+  --vl-space-6: 24px;
+  --vl-space-8: 32px;
+  --vl-space-12: 48px;
+  --vl-space-16: 64px;
+  --vl-space-24: 96px;
+
+  /* Radius: TO CONFIRM scaffolding defaults */
+  --vl-radius-sm: 8px;
+  --vl-radius-md: 12px;
+  --vl-radius-lg: 16px;
+  --vl-radius-full: 9999px;
+
+  /* Semantic */
+  --vl-bg: var(--vl-white);
+  --vl-surface: var(--vl-white);
+  --vl-accent: var(--vl-blue-royal);
+  --vl-accent-contrast: var(--vl-white);
+  --vl-dark-bg: var(--vl-blue-navy);
+  --vl-dark-text: var(--vl-white);
+}
