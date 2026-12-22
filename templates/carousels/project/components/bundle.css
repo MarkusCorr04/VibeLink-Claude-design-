@@ -30,7 +30,7 @@
 .vl-climb .say{color:var(--navy)}
 .vl-climb .better{color:var(--white)}
 /* Preview strip */
-.vl-strip{display:grid;grid-template-columns:repeat(3,308px);gap:16px 16px;padding:4px}
+.vl-strip{display:grid;grid-template-columns:repeat(3,308px);gap:12px;padding:0}
 .vl-strip.flush{column-gap:0}
 .vl-frame{width:308px;height:385px;overflow:hidden;position:relative}
 .vl-frame>.vl-slide{transform:scale(.28519);transform-origin:0 0}
