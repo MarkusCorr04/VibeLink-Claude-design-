@@ -10,208 +10,194 @@
  "libraries": [],
  "sections": {},
  "groups": [
-  "OneLine",
-  "Countdown",
-  "ToScale",
-  "TheClimb"
+  "PopularThisWeek",
+  "ClubSpotlight",
+  "InternshipDrop",
+  "InsideTheClub"
  ],
  "assetGroups": {
-  "OneLine": {
-   "name": "OneLine",
+  "PopularThisWeek": {
+   "name": "PopularThisWeek",
    "tile": "l",
    "order": [
-    "OneLine-1.png",
-    "OneLine-2.png",
-    "OneLine-3.png",
-    "OneLine-4.png",
-    "OneLine-5.png",
-    "OneLine-6.png"
+    "PopularThisWeek-1.png",
+    "PopularThisWeek-2.png",
+    "PopularThisWeek-3.png",
+    "PopularThisWeek-4.png",
+    "PopularThisWeek-5.png",
+    "PopularThisWeek-6.png"
    ],
    "files": {
-    "OneLine-1.png": {
-     "name": "OneLine-1.png",
-     "blob": "d29882d6a40b36c5ea1c0b8af861e9c1",
-     "size": 83304,
+    "PopularThisWeek-1.png": {
+     "name": "PopularThisWeek-1.png",
+     "blob": "c6358f07aab275085dd9b366f4476d46",
+     "size": 1504833,
      "type": "image/png"
     },
-    "OneLine-2.png": {
-     "name": "OneLine-2.png",
-     "blob": "8c6dbe2d0e8a093be4a58767c395068f",
-     "size": 82537,
+    "PopularThisWeek-2.png": {
+     "name": "PopularThisWeek-2.png",
+     "blob": "f5a15d33532dca76cb2923156cb0c0c9",
+     "size": 762149,
      "type": "image/png"
     },
-    "OneLine-3.png": {
-     "name": "OneLine-3.png",
-     "blob": "0b7bcc04fb393d34f30fd2d7abc65676",
-     "size": 67985,
+    "PopularThisWeek-3.png": {
+     "name": "PopularThisWeek-3.png",
+     "blob": "c4e47f06af09c9bdeb51df99850c30b3",
+     "size": 624050,
      "type": "image/png"
     },
-    "OneLine-4.png": {
-     "name": "OneLine-4.png",
-     "blob": "8c9a10a3cecc264495197d243283ef8d",
-     "size": 96581,
+    "PopularThisWeek-4.png": {
+     "name": "PopularThisWeek-4.png",
+     "blob": "b599e18e264e0e141942e056b4e0847b",
+     "size": 826581,
      "type": "image/png"
     },
-    "OneLine-5.png": {
-     "name": "OneLine-5.png",
-     "blob": "587ab35c0dfa0353cf5282ca19866dda",
-     "size": 60276,
+    "PopularThisWeek-5.png": {
+     "name": "PopularThisWeek-5.png",
+     "blob": "5314b003bed437ca98166be8dfa9b009",
+     "size": 1005464,
      "type": "image/png"
     },
-    "OneLine-6.png": {
-     "name": "OneLine-6.png",
-     "blob": "c5a928b4e97d6666e6641061bfb6742d",
-     "size": 76996,
+    "PopularThisWeek-6.png": {
+     "name": "PopularThisWeek-6.png",
+     "blob": "c4ca1de17f09870cb0a55a7235a55420",
+     "size": 1053945,
      "type": "image/png"
     }
    }
   },
-  "Countdown": {
-   "name": "Countdown",
+  "ClubSpotlight": {
+   "name": "ClubSpotlight",
    "tile": "l",
    "order": [
-    "Countdown-1.png",
-    "Countdown-2.png",
-    "Countdown-3.png",
-    "Countdown-4.png",
-    "Countdown-5.png",
-    "Countdown-6.png"
+    "ClubSpotlight-1.png",
+    "ClubSpotlight-2.png",
+    "ClubSpotlight-3.png",
+    "ClubSpotlight-4.png",
+    "ClubSpotlight-5.png"
    ],
    "files": {
-    "Countdown-1.png": {
-     "name": "Countdown-1.png",
-     "blob": "e37725897377427541c4f32a3d9fb78b",
-     "size": 159491,
+    "ClubSpotlight-1.png": {
+     "name": "ClubSpotlight-1.png",
+     "blob": "f429395d6caf1e48e48b1031aa297389",
+     "size": 1481745,
      "type": "image/png"
     },
-    "Countdown-2.png": {
-     "name": "Countdown-2.png",
-     "blob": "a87c53fad0f1774f0f819038f36dba5c",
-     "size": 132074,
+    "ClubSpotlight-2.png": {
+     "name": "ClubSpotlight-2.png",
+     "blob": "5384f443ab1e89a67c6ed0f303368999",
+     "size": 1529242,
      "type": "image/png"
     },
-    "Countdown-3.png": {
-     "name": "Countdown-3.png",
-     "blob": "2b043990d9ebed18fc70bc993b553867",
-     "size": 131164,
+    "ClubSpotlight-3.png": {
+     "name": "ClubSpotlight-3.png",
+     "blob": "ad7e2bf9a127fea1bb615d5a698c063e",
+     "size": 1464714,
      "type": "image/png"
     },
-    "Countdown-4.png": {
-     "name": "Countdown-4.png",
-     "blob": "8fedb5f0448f3923c714cd8b1dcd21df",
-     "size": 159602,
+    "ClubSpotlight-4.png": {
+     "name": "ClubSpotlight-4.png",
+     "blob": "9cafa3a07e7d941357dd8db112218c94",
+     "size": 1561274,
      "type": "image/png"
     },
-    "Countdown-5.png": {
-     "name": "Countdown-5.png",
-     "blob": "1a0721ca8ce61e3f668cce38273eee5a",
-     "size": 174286,
-     "type": "image/png"
-    },
-    "Countdown-6.png": {
-     "name": "Countdown-6.png",
-     "blob": "e20f62daddf3a2416cba1eac3d12e1ff",
-     "size": 191695,
+    "ClubSpotlight-5.png": {
+     "name": "ClubSpotlight-5.png",
+     "blob": "d564d8567cd06d84a6c751b8c39a9421",
+     "size": 1508770,
      "type": "image/png"
     }
    }
   },
-  "ToScale": {
-   "name": "ToScale",
+  "InternshipDrop": {
+   "name": "InternshipDrop",
    "tile": "l",
    "order": [
-    "ToScale-1.png",
-    "ToScale-2.png",
-    "ToScale-3.png",
-    "ToScale-4.png",
-    "ToScale-5.png",
-    "ToScale-6.png"
+    "InternshipDrop-1.png",
+    "InternshipDrop-2.png",
+    "InternshipDrop-3.png",
+    "InternshipDrop-4.png",
+    "InternshipDrop-5.png",
+    "InternshipDrop-6.png"
    ],
    "files": {
-    "ToScale-1.png": {
-     "name": "ToScale-1.png",
-     "blob": "2a46a25c3af2bc7e73c99e4483de0e0f",
-     "size": 90801,
+    "InternshipDrop-1.png": {
+     "name": "InternshipDrop-1.png",
+     "blob": "37aeb84154ccfaea6383b5bafe0fc13d",
+     "size": 628358,
      "type": "image/png"
     },
-    "ToScale-2.png": {
-     "name": "ToScale-2.png",
-     "blob": "bd52f88fb4b647b3d09ea7dfe60e5264",
-     "size": 88693,
+    "InternshipDrop-2.png": {
+     "name": "InternshipDrop-2.png",
+     "blob": "e8d3779c716e8c3b3f4619e9329f19b7",
+     "size": 698351,
      "type": "image/png"
     },
-    "ToScale-3.png": {
-     "name": "ToScale-3.png",
-     "blob": "3888f85400b71f48a0b9bea749cda437",
-     "size": 67347,
+    "InternshipDrop-3.png": {
+     "name": "InternshipDrop-3.png",
+     "blob": "5ede6f36d5c7354d2cccaa7bf8f06580",
+     "size": 592868,
      "type": "image/png"
     },
-    "ToScale-4.png": {
-     "name": "ToScale-4.png",
-     "blob": "d59e82ee555359e978b7f7d189458e5a",
-     "size": 96271,
+    "InternshipDrop-4.png": {
+     "name": "InternshipDrop-4.png",
+     "blob": "4fa3b6ff6dd9dd4683419360f5f33fa0",
+     "size": 743863,
      "type": "image/png"
     },
-    "ToScale-5.png": {
-     "name": "ToScale-5.png",
-     "blob": "dfec5f042fb1e7f8b604599170a15c51",
-     "size": 70868,
+    "InternshipDrop-5.png": {
+     "name": "InternshipDrop-5.png",
+     "blob": "7c9c5e117c3942a002055272e676bbd5",
+     "size": 695357,
      "type": "image/png"
     },
-    "ToScale-6.png": {
-     "name": "ToScale-6.png",
-     "blob": "72904bda2a3a648141daad54890656dc",
-     "size": 96597,
+    "InternshipDrop-6.png": {
+     "name": "InternshipDrop-6.png",
+     "blob": "9269d3a04070aee6a07c5a8c5efd2197",
+     "size": 1080606,
      "type": "image/png"
     }
    }
   },
-  "TheClimb": {
-   "name": "TheClimb",
+  "InsideTheClub": {
+   "name": "InsideTheClub",
    "tile": "l",
    "order": [
-    "TheClimb-1.png",
-    "TheClimb-2.png",
-    "TheClimb-3.png",
-    "TheClimb-4.png",
-    "TheClimb-5.png",
-    "TheClimb-6.png"
+    "InsideTheClub-1.png",
+    "InsideTheClub-2.png",
+    "InsideTheClub-3.png",
+    "InsideTheClub-4.png",
+    "InsideTheClub-5.png"
    ],
    "files": {
-    "TheClimb-1.png": {
-     "name": "TheClimb-1.png",
-     "blob": "b4104423eaeff988f45151e3cdeb276c",
-     "size": 89842,
+    "InsideTheClub-1.png": {
+     "name": "InsideTheClub-1.png",
+     "blob": "0f9e8f4fc11614409e89647cb0158404",
+     "size": 1537236,
      "type": "image/png"
     },
-    "TheClimb-2.png": {
-     "name": "TheClimb-2.png",
-     "blob": "3a99383294337578378cec93ff85c0a2",
-     "size": 85724,
+    "InsideTheClub-2.png": {
+     "name": "InsideTheClub-2.png",
+     "blob": "3b3f0ec189a29ce83ef1f7cf8b4ce7ee",
+     "size": 1761459,
      "type": "image/png"
     },
-    "TheClimb-3.png": {
-     "name": "TheClimb-3.png",
-     "blob": "bb048c92d8dc6e4224ca30a28693bf10",
-     "size": 86108,
+    "InsideTheClub-3.png": {
+     "name": "InsideTheClub-3.png",
+     "blob": "5a489a41160c2a65c6018dd2a71f2e2c",
+     "size": 994236,
      "type": "image/png"
     },
-    "TheClimb-4.png": {
-     "name": "TheClimb-4.png",
-     "blob": "5dc4bfbe152c50ae1e292c5a0354869e",
-     "size": 87520,
+    "InsideTheClub-4.png": {
+     "name": "InsideTheClub-4.png",
+     "blob": "17a5affb1c1924b8229cef810963e0bd",
+     "size": 1655166,
      "type": "image/png"
     },
-    "TheClimb-5.png": {
-     "name": "TheClimb-5.png",
-     "blob": "c0bf4cea6b5effb6553b4d58618ed279",
-     "size": 86309,
-     "type": "image/png"
-    },
-    "TheClimb-6.png": {
-     "name": "TheClimb-6.png",
-     "blob": "8c7a98a925d4f2867f6b072037503212",
-     "size": 90295,
+    "InsideTheClub-5.png": {
+     "name": "InsideTheClub-5.png",
+     "blob": "489f1d675b93b597c8dcc85746c84b65",
+     "size": 818345,
      "type": "image/png"
     }
    }
@@ -224,8 +210,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-22T22:01:53Z",
+  "at": "2026-12-22T22:17:27Z",
   "via": "Claude Code",
-  "note": "First version: four carousel templates"
+  "note": "Redrawn from VibeLink's real posts, logo and app screens"
  }
 }
