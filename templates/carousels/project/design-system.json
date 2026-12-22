@@ -1,0 +1,231 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T22:01:53Z"
+ },
+ "title": "VibeLink carousel templates",
+ "namespace": "VibeLinkCarousels",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "OneLine",
+  "Countdown",
+  "ToScale",
+  "TheClimb"
+ ],
+ "assetGroups": {
+  "OneLine": {
+   "name": "OneLine",
+   "tile": "l",
+   "order": [
+    "OneLine-1.png",
+    "OneLine-2.png",
+    "OneLine-3.png",
+    "OneLine-4.png",
+    "OneLine-5.png",
+    "OneLine-6.png"
+   ],
+   "files": {
+    "OneLine-1.png": {
+     "name": "OneLine-1.png",
+     "blob": "d29882d6a40b36c5ea1c0b8af861e9c1",
+     "size": 83304,
+     "type": "image/png"
+    },
+    "OneLine-2.png": {
+     "name": "OneLine-2.png",
+     "blob": "8c6dbe2d0e8a093be4a58767c395068f",
+     "size": 82537,
+     "type": "image/png"
+    },
+    "OneLine-3.png": {
+     "name": "OneLine-3.png",
+     "blob": "0b7bcc04fb393d34f30fd2d7abc65676",
+     "size": 67985,
+     "type": "image/png"
+    },
+    "OneLine-4.png": {
+     "name": "OneLine-4.png",
+     "blob": "8c9a10a3cecc264495197d243283ef8d",
+     "size": 96581,
+     "type": "image/png"
+    },
+    "OneLine-5.png": {
+     "name": "OneLine-5.png",
+     "blob": "587ab35c0dfa0353cf5282ca19866dda",
+     "size": 60276,
+     "type": "image/png"
+    },
+    "OneLine-6.png": {
+     "name": "OneLine-6.png",
+     "blob": "c5a928b4e97d6666e6641061bfb6742d",
+     "size": 76996,
+     "type": "image/png"
+    }
+   }
+  },
+  "Countdown": {
+   "name": "Countdown",
+   "tile": "l",
+   "order": [
+    "Countdown-1.png",
+    "Countdown-2.png",
+    "Countdown-3.png",
+    "Countdown-4.png",
+    "Countdown-5.png",
+    "Countdown-6.png"
+   ],
+   "files": {
+    "Countdown-1.png": {
+     "name": "Countdown-1.png",
+     "blob": "e37725897377427541c4f32a3d9fb78b",
+     "size": 159491,
+     "type": "image/png"
+    },
+    "Countdown-2.png": {
+     "name": "Countdown-2.png",
+     "blob": "a87c53fad0f1774f0f819038f36dba5c",
+     "size": 132074,
+     "type": "image/png"
+    },
+    "Countdown-3.png": {
+     "name": "Countdown-3.png",
+     "blob": "2b043990d9ebed18fc70bc993b553867",
+     "size": 131164,
+     "type": "image/png"
+    },
+    "Countdown-4.png": {
+     "name": "Countdown-4.png",
+     "blob": "8fedb5f0448f3923c714cd8b1dcd21df",
+     "size": 159602,
+     "type": "image/png"
+    },
+    "Countdown-5.png": {
+     "name": "Countdown-5.png",
+     "blob": "1a0721ca8ce61e3f668cce38273eee5a",
+     "size": 174286,
+     "type": "image/png"
+    },
+    "Countdown-6.png": {
+     "name": "Countdown-6.png",
+     "blob": "e20f62daddf3a2416cba1eac3d12e1ff",
+     "size": 191695,
+     "type": "image/png"
+    }
+   }
+  },
+  "ToScale": {
+   "name": "ToScale",
+   "tile": "l",
+   "order": [
+    "ToScale-1.png",
+    "ToScale-2.png",
+    "ToScale-3.png",
+    "ToScale-4.png",
+    "ToScale-5.png",
+    "ToScale-6.png"
+   ],
+   "files": {
+    "ToScale-1.png": {
+     "name": "ToScale-1.png",
+     "blob": "2a46a25c3af2bc7e73c99e4483de0e0f",
+     "size": 90801,
+     "type": "image/png"
+    },
+    "ToScale-2.png": {
+     "name": "ToScale-2.png",
+     "blob": "bd52f88fb4b647b3d09ea7dfe60e5264",
+     "size": 88693,
+     "type": "image/png"
+    },
+    "ToScale-3.png": {
+     "name": "ToScale-3.png",
+     "blob": "3888f85400b71f48a0b9bea749cda437",
+     "size": 67347,
+     "type": "image/png"
+    },
+    "ToScale-4.png": {
+     "name": "ToScale-4.png",
+     "blob": "d59e82ee555359e978b7f7d189458e5a",
+     "size": 96271,
+     "type": "image/png"
+    },
+    "ToScale-5.png": {
+     "name": "ToScale-5.png",
+     "blob": "dfec5f042fb1e7f8b604599170a15c51",
+     "size": 70868,
+     "type": "image/png"
+    },
+    "ToScale-6.png": {
+     "name": "ToScale-6.png",
+     "blob": "72904bda2a3a648141daad54890656dc",
+     "size": 96597,
+     "type": "image/png"
+    }
+   }
+  },
+  "TheClimb": {
+   "name": "TheClimb",
+   "tile": "l",
+   "order": [
+    "TheClimb-1.png",
+    "TheClimb-2.png",
+    "TheClimb-3.png",
+    "TheClimb-4.png",
+    "TheClimb-5.png",
+    "TheClimb-6.png"
+   ],
+   "files": {
+    "TheClimb-1.png": {
+     "name": "TheClimb-1.png",
+     "blob": "b4104423eaeff988f45151e3cdeb276c",
+     "size": 89842,
+     "type": "image/png"
+    },
+    "TheClimb-2.png": {
+     "name": "TheClimb-2.png",
+     "blob": "3a99383294337578378cec93ff85c0a2",
+     "size": 85724,
+     "type": "image/png"
+    },
+    "TheClimb-3.png": {
+     "name": "TheClimb-3.png",
+     "blob": "bb048c92d8dc6e4224ca30a28693bf10",
+     "size": 86108,
+     "type": "image/png"
+    },
+    "TheClimb-4.png": {
+     "name": "TheClimb-4.png",
+     "blob": "5dc4bfbe152c50ae1e292c5a0354869e",
+     "size": 87520,
+     "type": "image/png"
+    },
+    "TheClimb-5.png": {
+     "name": "TheClimb-5.png",
+     "blob": "c0bf4cea6b5effb6553b4d58618ed279",
+     "size": 86309,
+     "type": "image/png"
+    },
+    "TheClimb-6.png": {
+     "name": "TheClimb-6.png",
+     "blob": "8c7a98a925d4f2867f6b072037503212",
+     "size": 90295,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-22T22:01:53Z",
+  "via": "Claude Code",
+  "note": "First version: four carousel templates"
+ }
+}

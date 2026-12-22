@@ -1,0 +1,38 @@
+/* VibeLink carousels. Slides are authored at 1080 x 1350 px. */
+.vl-slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--royal);color:var(--white);font-family:Archivo,sans-serif;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.vl-slide *{box-sizing:border-box;margin:0}
+.vl-slide svg.art{position:absolute;inset:0;width:1080px;height:1350px}
+.vl-slide .t{position:absolute;left:80px;right:80px}
+.vl-slide .d{font-family:"Archivo Expanded",Archivo,sans-serif;font-weight:900;line-height:.94;letter-spacing:-.035em}
+.vl-slide .s{font-weight:500;font-size:46px;line-height:1.28;letter-spacing:-.01em;text-wrap:pretty}
+.vl-slide .n{font-weight:600;font-size:36px;line-height:1.2}
+.vl-slide .d+.s{margin-top:32px}
+/* One Line */
+.vl-line .art path{fill:none;stroke:var(--navy);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.vl-line .art circle{fill:var(--navy)}
+/* Countdown */
+.vl-count{background:var(--navy)}
+.vl-count img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vl-count .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,18,71,.92) 0%,rgba(5,18,71,.72) 38%,rgba(5,18,71,0) 68%)}
+.vl-count .slot{position:absolute;left:80px;top:80px;font-weight:500;font-size:30px;line-height:1.3;max-width:760px;color:var(--white)}
+.vl-count .f1{fill:var(--navy-card)}.vl-count .f2{fill:var(--royal)}.vl-count .f3{fill:var(--blue-200)}
+.vl-count .k{fill:none;stroke:var(--royal);stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+/* To Scale: 45 minutes = 1350 px, so 1 minute = 30 px */
+.vl-scale{background:var(--white);color:var(--navy)}
+.vl-scale .slab{position:absolute;left:0;right:0;padding:0 80px}
+.vl-scale .past{background:var(--blue-100)}
+.vl-scale .now{background:var(--royal);color:var(--white)}
+.vl-scale .navy{background:var(--navy);color:var(--white)}
+.vl-scale .tint{background:var(--blue-200);color:var(--navy)}
+/* The Climb */
+.vl-climb{background:var(--white);color:var(--navy)}
+.vl-climb .art polygon{fill:var(--royal)}
+.vl-climb .say{color:var(--navy)}
+.vl-climb .better{color:var(--white)}
+/* Preview strip */
+.vl-strip{display:grid;grid-template-columns:repeat(3,308px);gap:16px 16px;padding:4px}
+.vl-strip.flush{column-gap:0}
+.vl-frame{width:308px;height:385px;overflow:hidden;position:relative}
+.vl-frame>.vl-slide{transform:scale(.28519);transform-origin:0 0}
+.vl-frame.edge{box-shadow:inset 0 0 0 1px var(--blue-200)}
+.vl-frame.edge::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--blue-200);pointer-events:none}
